@@ -49,18 +49,29 @@ All we have to to now is feed these files to our fwf command line with the follo
 
 The fwf tool will generate an index.html file which highlights fields. If you hover your mouse over the fields a tooltip will show up with the name of the field.
 
-## Building
+## Building and testing
 
-A good command to certify that everything is working and building is the following:
+This project uses Go modules and targets Go 1.27.4. From the repository root,
+download the dependencies and run the unit tests with:
 
+```sh
+go mod download
+go test ./...
 ```
-go get -v -t -d ./... && go test ./... && go build && ./fwf -yaml="test_assets/test.yaml" -file="test_assets/test.txt" && cat index.html
+
+To build and run the application using the sample fixed-width file and YAML
+configuration in `test_assets/`:
+
+```sh
+go build -o fwf .
+./fwf -yaml=test_assets/test.yaml -file=test_assets/test.txt -o=test_assets/
 ```
 
-or
+The command creates `test_assets/index.html` and attempts to open it in the
+default browser. To run the sample without creating a binary first, use:
 
-```
-go get -v -t -d ./... && go test ./... && go build && ./fwf -yaml="test_assets/test.yaml" -file="test_assets/test.txt" -o="./test_assets/" && cat ./test_assets/index.html
+```sh
+go run . -yaml=test_assets/test.yaml -file=test_assets/test.txt -o=test_assets/
 ```
 
 To see test coverage results use the following command:
