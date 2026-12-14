@@ -4,7 +4,6 @@ import (
 	"bufio"
 	"flag"
 	"io"
-	"io/ioutil"
 	"log"
 	"os"
 	"os/exec"
@@ -72,7 +71,7 @@ func readConfigurationFromYAML(yamlLocation string) yamlconfig.Configuration {
 }
 
 func readFileContent(filePath string) []byte {
-	content, err := ioutil.ReadFile(filePath)
+	content, err := os.ReadFile(filePath)
 	if err != nil {
 		log.Panic(err)
 	}

@@ -3,8 +3,8 @@ package exporter
 import (
 	"bytes"
 	"fmt"
-	"io/ioutil"
 	"log"
+	"os"
 	"text/template"
 
 	"github.com/pedroppinheiro/fwf/yamlconfig"
@@ -135,6 +135,6 @@ func (exporter HTMLExporter) ExportVisualization(s string) string {
 // SaveToFile saves a given string to a given path
 func (exporter HTMLExporter) SaveToFile(s string, path string) (generatedFilePath string, err error) {
 	generatedFilePath = path + exporter.defaultFileName
-	err = ioutil.WriteFile(generatedFilePath, []byte(s), 0777)
+	err = os.WriteFile(generatedFilePath, []byte(s), 0777)
 	return
 }
